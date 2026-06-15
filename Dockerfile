@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json .
 COPY pnpm-lock.yaml .
 
-RUN pnpm install
+RUN pnpm install --only=production --ignore-scripts
 
 COPY . .
 

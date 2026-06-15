@@ -1,39 +1,34 @@
 services:
   api:
     build: .
-
     container_name: api
-
     ports:
       - "3000:3000"
-
     env_file:
       - .env
-
     depends_on:
-      - postgre
-
+      - postgres
     networks:
       - api-network
 
-  mongo:
-    image: mongo:8
-
-    container_name: mongo-db
-
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres-db
     restart: unless-stopped
-
     ports:
-      - "27017:27017"
-
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=240914
+      - POSTGRES_DB=donaton_db2
     volumes:
-      - postgre-data:/data/db
-
+      - postgres-data:/var/lib/postgresql/data
     networks:
       - api-network
 
 volumes:
-  postgre-data:
+  postgres-data:
 
 networks:
-  products-network:
+  api-network:
+    driver: bridge
